@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOWER SITE 001 | AC &amp; DC HTTP GET Monitor</title>
+  <title>TOWER SITE 001 | AC &amp; DC HTTP POST Monitor</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -36,7 +36,7 @@
     <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
@@ -44,22 +44,22 @@
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h1 id="header-site-id" class="text-base sm:text-lg font-extrabold tracking-tight text-white">TOWER SITE 001</h1>
-              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/30">
-                HTTP GET Method
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                HTTP POST Method
               </span>
             </div>
-            <p class="text-xs text-slate-400">Main AC &amp; DC Supply Telemetry via HTTP GET</p>
+            <p class="text-xs text-slate-400">Main AC &amp; DC Supply Telemetry via HTTP POST</p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <div id="get-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
-            <span id="get-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="get-text">HTTP GET: READY</span>
+          <div id="post-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+            <span id="post-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="post-text">HTTP POST: READY</span>
           </div>
 
           <div class="hidden md:flex flex-col text-right px-3 py-1 rounded-xl bg-slate-950 border border-slate-800">
-            <span class="text-[10px] uppercase tracking-wider text-slate-500">Last GET Sync</span>
+            <span class="text-[10px] uppercase tracking-wider text-slate-500">Last POST Sync</span>
             <span id="last-update-time" class="text-xs font-semibold text-slate-200 mono">--</span>
           </div>
         </div>
@@ -94,7 +94,7 @@
 
       <!-- Mobile Last Update Bar -->
       <div class="md:hidden flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs">
-        <span class="text-slate-400">Last GET Sync:</span>
+        <span class="text-slate-400">Last POST Sync:</span>
         <span id="last-update-time-mobile" class="font-semibold text-slate-200 mono">--</span>
       </div>
 
@@ -115,7 +115,7 @@
             <div class="flex items-start justify-between gap-2">
               <div>
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">1. Main AC Supply</span>
-                <p class="text-[11px] text-slate-500 mt-0.5">AC Mains Line &bull; GET Params <code class="text-slate-300 mono">ac</code> &amp; <code class="text-slate-300 mono">ac_v</code></p>
+                <p class="text-[11px] text-slate-500 mt-0.5">AC Mains Line &bull; POST Keys <code class="text-slate-300 mono">ac</code> &amp; <code class="text-slate-300 mono">ac_v</code></p>
               </div>
               <div id="icon-ac" class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -146,7 +146,7 @@
             <div class="flex items-start justify-between gap-2">
               <div>
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">2. DC Supply / Bus</span>
-                <p class="text-[11px] text-slate-500 mt-0.5">Rectifier / Battery Bus &bull; GET Params <code class="text-slate-300 mono">dc</code> &amp; <code class="text-slate-300 mono">dc_v</code></p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Rectifier / Battery Bus &bull; POST Keys <code class="text-slate-300 mono">dc</code> &amp; <code class="text-slate-300 mono">dc_v</code></p>
               </div>
               <div id="icon-dc" class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -174,16 +174,16 @@
         </div>
       </section>
 
-      <!-- HTTP GET Request Sender & Text Parser -->
+      <!-- HTTP POST Request Sender & Text Parser -->
       <section class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
         <div class="px-5 py-3.5 bg-slate-950/60 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-sky-500/15 text-sky-400 border border-sky-500/30">
-              HTTP GET Client
+            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/30">
+              HTTP POST Client
             </span>
-            <h3 class="text-sm font-bold text-white">Send AC &amp; DC Values Using HTTP GET</h3>
+            <h3 class="text-sm font-bold text-white">Send AC &amp; DC Values Using HTTP POST</h3>
           </div>
-          <span class="text-xs text-slate-400">Dispatches <code class="text-sky-400 mono">fetch(..., { method: 'GET' })</code></span>
+          <span class="text-xs text-slate-400">Dispatches <code class="text-amber-400 mono">fetch(..., { method: 'POST' })</code></span>
         </div>
 
         <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -192,13 +192,13 @@
               <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Main AC Supply</span>
                 <div class="flex gap-2">
-                  <button onclick="sendGetUpdate({ ac: 'ON', acVoltage: 230 })"
+                  <button onclick="sendPostUpdate({ ac: 'ON', acVoltage: 230 })"
                     class="flex-1 py-2 px-3 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-xs font-bold transition cursor-pointer">
-                    GET AC: ON (230V)
+                    POST AC: ON (230V)
                   </button>
-                  <button onclick="sendGetUpdate({ ac: 'OFF', acVoltage: 0 })"
+                  <button onclick="sendPostUpdate({ ac: 'OFF', acVoltage: 0 })"
                     class="flex-1 py-2 px-3 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 text-xs font-bold transition cursor-pointer">
-                    GET AC: OFF (0V)
+                    POST AC: OFF (0V)
                   </button>
                 </div>
               </div>
@@ -206,45 +206,45 @@
               <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">DC Supply / Bus</span>
                 <div class="flex gap-2">
-                  <button onclick="sendGetUpdate({ dc: 'ON', dcVoltage: 48 })"
+                  <button onclick="sendPostUpdate({ dc: 'ON', dcVoltage: 48 })"
                     class="flex-1 py-2 px-3 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-xs font-bold transition cursor-pointer">
-                    GET DC: ON (48V)
+                    POST DC: ON (48V)
                   </button>
-                  <button onclick="sendGetUpdate({ dc: 'OFF', dcVoltage: 0 })"
+                  <button onclick="sendPostUpdate({ dc: 'OFF', dcVoltage: 0 })"
                     class="flex-1 py-2 px-3 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 text-xs font-bold transition cursor-pointer">
-                    GET DC: OFF (0V)
+                    POST DC: OFF (0V)
                   </button>
                 </div>
               </div>
             </div>
 
             <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5">
-              <label for="get-endpoint-input" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Target GET Endpoint (Optional — defaults to current page URL)
+              <label for="post-endpoint-input" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                Target POST Endpoint (Optional — defaults to current page URL)
               </label>
-              <input id="get-endpoint-input" type="text"
-                placeholder="Leave blank to use current page, or enter e.g. https://your-api.example.com/telemetry"
-                class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white mono focus:outline-none focus:border-sky-500" />
+              <input id="post-endpoint-input" type="text"
+                placeholder="Leave blank to use current page, or enter e.g. https://your-api.example.com/api/ingest.php"
+                class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white mono focus:outline-none focus:border-amber-500" />
 
-              <label for="text-get-input" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-1">
-                Text or GET Query String
+              <label for="text-post-input" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-1">
+                Text, Key-Value, or JSON Payload for POST Body
               </label>
               <div class="flex flex-col sm:flex-row gap-2">
-                <input id="text-get-input" type="text"
-                  placeholder="Example: ac=OFF&ac_v=0&dc=ON&dc_v=48.2  OR  AC: OFF 0V, DC: ON 48.2V"
-                  class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white mono focus:outline-none focus:border-sky-500" />
-                <button onclick="submitTextAsGet()"
-                  class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition shrink-0 cursor-pointer">
-                  Send GET
+                <input id="text-post-input" type="text"
+                  placeholder='Example: {"ac":"OFF","ac_v":0,"dc":"ON","dc_v":48.2}  OR  AC: OFF 0V, DC: ON 48.2V'
+                  class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white mono focus:outline-none focus:border-amber-500" />
+                <button onclick="submitTextAsPost()"
+                  class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition shrink-0 cursor-pointer">
+                  Send POST
                 </button>
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <p class="text-[11px] text-slate-500">
-                  Params: <code class="text-slate-300 mono">site_id</code>, <code class="text-slate-300 mono">ac</code>, <code class="text-slate-300 mono">ac_v</code>, <code class="text-slate-300 mono">dc</code>, <code class="text-slate-300 mono">dc_v</code>
+                  JSON Fields: <code class="text-slate-300 mono">site_id</code>, <code class="text-slate-300 mono">ac</code>, <code class="text-slate-300 mono">ac_v</code>, <code class="text-slate-300 mono">dc</code>, <code class="text-slate-300 mono">dc_v</code>
                 </p>
-                <button onclick="sendGetUpdate({ ac: 'UNKNOWN', dc: 'UNKNOWN' }, 'GET Offline State')"
+                <button onclick="sendPostUpdate({ ac: 'UNKNOWN', dc: 'UNKNOWN' }, 'POST Offline State')"
                   class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-300 transition cursor-pointer">
-                  GET Unknown (Grey)
+                  POST Unknown (Grey)
                 </button>
               </div>
             </div>
@@ -253,18 +253,18 @@
           <div class="lg:col-span-5 flex flex-col justify-between bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Last HTTP GET Request URL</span>
-                <span class="text-[10px] text-slate-500 mono">GET</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Last HTTP POST Request Body</span>
+                <span class="text-[10px] text-slate-500 mono">POST JSON</span>
               </div>
-              <pre id="last-get-url-box" class="text-[11px] leading-relaxed text-emerald-300 bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 break-all whitespace-pre-wrap mono">--</pre>
+              <pre id="last-post-body-box" class="text-[11px] leading-relaxed text-emerald-300 bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 overflow-x-auto mono">--</pre>
             </div>
 
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">GET Payload / Response Status</span>
-                <span class="text-[10px] text-slate-500 mono">JSON</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Endpoint &amp; Response Status</span>
+                <span class="text-[10px] text-slate-500 mono">FETCH</span>
               </div>
-              <pre id="get-status-box" class="text-[11px] leading-relaxed text-slate-200 bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 overflow-x-auto mono"></pre>
+              <pre id="post-status-box" class="text-[11px] leading-relaxed text-slate-200 bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 overflow-x-auto mono"></pre>
             </div>
           </div>
         </div>
@@ -274,13 +274,13 @@
       <section class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="text-sm font-bold text-white">AC &amp; DC GET Event Log</h3>
-            <p class="text-xs text-slate-400">Recorded HTTP GET Updates &amp; Power State Changes</p>
+            <h3 class="text-sm font-bold text-white">AC &amp; DC POST Event Log</h3>
+            <p class="text-xs text-slate-400">Recorded HTTP POST Updates &amp; Power State Changes</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
             <select id="log-filter" onchange="renderLogs()"
-              class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-sky-500">
+              class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-amber-500">
               <option value="ALL">All Records</option>
               <option value="ABNORMAL">Abnormal Events Only (Red)</option>
               <option value="NORMAL">Normal Status Only (Green)</option>
@@ -321,15 +321,15 @@
 
     <footer class="border-t border-slate-800/80 bg-slate-950 py-4 px-4 sm:px-6 lg:px-8 text-xs text-slate-500">
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-        <span>TOWER SITE 001 &bull; AC &amp; DC HTTP GET Monitoring Dashboard</span>
-        <span class="mono">HTTP GET (fetch / URLSearchParams)</span>
+        <span>TOWER SITE 001 &bull; AC &amp; DC HTTP POST Monitoring Dashboard</span>
+        <span class="mono">HTTP POST (fetch JSON body)</span>
       </div>
     </footer>
   </div>
 
   <!-- Toast Box -->
   <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-800 border border-slate-700 text-white px-4 py-3 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2.5">
-    <span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+    <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
     <span id="toast-message">Notification</span>
   </div>
 
@@ -339,8 +339,9 @@
     const state = {
       siteId: DEFAULT_SITE_ID,
       lastUpdate: new Date(),
-      lastGetUrl: '--',
-      lastGetSummary: 'Ready for HTTP GET requests.',
+      lastPostEndpoint: '--',
+      lastPostPayload: '--',
+      lastPostSummary: 'Ready for HTTP POST requests.',
       ac: { value: 'ON', voltage: 230, changedAt: new Date() },
       dc: { value: 'ON', voltage: 48, changedAt: new Date() },
       logs: []
@@ -375,6 +376,36 @@
       if (!rawInput || typeof rawInput !== 'string') return changes;
 
       const trimmed = rawInput.trim();
+      if (!trimmed) return changes;
+
+      // 1. Try JSON object first
+      if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+        try {
+          const obj = JSON.parse(trimmed);
+          if (obj && typeof obj === 'object') {
+            if (obj.site_id !== undefined || obj.siteId !== undefined || obj.site !== undefined) {
+              changes.siteId = sanitizeSiteId(String(obj.site_id ?? obj.siteId ?? obj.site));
+            }
+            const acRaw = String(obj.ac ?? obj.ac_supply ?? obj.acSupply ?? '').toUpperCase();
+            if (acRaw === 'ON' || acRaw === 'OFF' || acRaw === 'UNKNOWN') changes.ac = acRaw;
+
+            const dcRaw = String(obj.dc ?? obj.dc_supply ?? obj.dcSupply ?? '').toUpperCase();
+            if (dcRaw === 'ON' || dcRaw === 'OFF' || dcRaw === 'UNKNOWN') changes.dc = dcRaw;
+
+            if (obj.ac_v !== undefined || obj.acVoltage !== undefined) {
+              changes.acVoltage = parseVoltage(obj.ac_v ?? obj.acVoltage, state.ac.voltage);
+            }
+            if (obj.dc_v !== undefined || obj.dcVoltage !== undefined) {
+              changes.dcVoltage = parseVoltage(obj.dc_v ?? obj.dcVoltage, state.dc.voltage);
+            }
+            return changes;
+          }
+        } catch (_) {
+          // Fall through to key-value and text parsing
+        }
+      }
+
+      // 2. Parse key=value pairs
       const queryPart = trimmed.includes('?') ? trimmed.slice(trimmed.indexOf('?') + 1) : trimmed;
       const params = new URLSearchParams(queryPart.replace(/[;\n]+/g, '&'));
 
@@ -401,6 +432,7 @@
         changes.dcVoltage = parseVoltage(params.get('dc_v') ?? params.get('dc_voltage'), state.dc.voltage);
       }
 
+      // 3. Fallback plain-text keyword & voltage matching
       const upper = trimmed.toUpperCase();
       if (!changes.ac) {
         if (/\bAC\s*[:=-]?\s*OFF\b/.test(upper)) changes.ac = 'OFF';
@@ -427,26 +459,18 @@
       return changes;
     }
 
-    function buildGetRequestUrl(changes) {
-      const customEndpoint = document.getElementById('get-endpoint-input').value.trim();
-      const baseUrl = customEndpoint || `${window.location.origin}${window.location.pathname}`;
-      const url = new URL(baseUrl, window.location.origin);
-
-      const nextSite = changes.siteId !== undefined ? sanitizeSiteId(changes.siteId) : state.siteId;
-      const nextAc = changes.ac ?? state.ac.value;
-      const nextAcV = changes.acVoltage !== undefined ? changes.acVoltage : state.ac.voltage;
-      const nextDc = changes.dc ?? state.dc.value;
-      const nextDcV = changes.dcVoltage !== undefined ? changes.dcVoltage : state.dc.voltage;
-
-      url.searchParams.set('site_id', nextSite);
-      url.searchParams.set('ac', nextAc);
-      url.searchParams.set('ac_v', String(nextAcV));
-      url.searchParams.set('dc', nextDc);
-      url.searchParams.set('dc_v', String(nextDcV));
-      return url.toString();
+    function buildPostPayload(changes, timestampStr) {
+      return {
+        site_id: changes.siteId !== undefined ? sanitizeSiteId(changes.siteId) : state.siteId,
+        ac: changes.ac ?? state.ac.value,
+        ac_v: changes.acVoltage !== undefined ? changes.acVoltage : state.ac.voltage,
+        dc: changes.dc ?? state.dc.value,
+        dc_v: changes.dcVoltage !== undefined ? changes.dcVoltage : state.dc.voltage,
+        timestamp: timestampStr
+      };
     }
 
-    function applyChangesToState(changes, methodLabel = 'HTTP GET') {
+    function applyChangesToState(changes, methodLabel = 'HTTP POST') {
       const now = new Date();
       state.lastUpdate = now;
 
@@ -487,39 +511,48 @@
       updateDashboardUI();
     }
 
-    async function sendGetUpdate(changes, methodLabel = 'HTTP GET') {
-      const requestUrl = buildGetRequestUrl(changes);
-      state.lastGetUrl = requestUrl;
+    async function sendPostUpdate(changes, methodLabel = 'HTTP POST') {
+      const customEndpoint = document.getElementById('post-endpoint-input').value.trim();
+      const targetUrl = customEndpoint || `${window.location.origin}${window.location.pathname}`;
+      const payload = buildPostPayload(changes, formatDateTime(new Date()));
+
+      state.lastPostEndpoint = targetUrl;
+      state.lastPostPayload = JSON.stringify(payload, null, 2);
 
       try {
-        const response = await fetch(requestUrl, { method: 'GET' });
-        state.lastGetSummary = JSON.stringify({
-          method: 'GET',
+        const response = await fetch(targetUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        state.lastPostSummary = JSON.stringify({
+          method: 'POST',
+          endpoint: targetUrl,
           status: response.status,
-          ok: response.ok,
-          applied: changes
+          ok: response.ok
         }, null, 2);
       } catch (err) {
-        state.lastGetSummary = JSON.stringify({
-          method: 'GET',
-          mode: 'local/offline-or-cors',
-          note: err && err.message ? err.message : 'Request dispatched',
+        state.lastPostSummary = JSON.stringify({
+          method: 'POST',
+          endpoint: targetUrl,
+          mode: 'local/static-or-cors',
+          note: err && err.message ? err.message : 'POST payload prepared',
           applied: changes
         }, null, 2);
       }
 
       applyChangesToState(changes, methodLabel);
-      showToast('Sent HTTP GET update');
+      showToast('Sent HTTP POST update');
     }
 
-    function submitTextAsGet() {
-      const rawText = document.getElementById('text-get-input').value;
+    function submitTextAsPost() {
+      const rawText = document.getElementById('text-post-input').value;
       const changes = parseInputToChanges(rawText);
       if (Object.keys(changes).length === 0) {
         showToast('No valid AC/DC parameters found.');
         return;
       }
-      sendGetUpdate(changes, 'GET (Text Input)');
+      sendPostUpdate(changes, 'POST (Text/JSON)');
     }
 
     function updateDashboardUI() {
@@ -570,8 +603,8 @@
         banner.classList.add('hidden');
       }
 
-      document.getElementById('last-get-url-box').textContent = state.lastGetUrl;
-      document.getElementById('get-status-box').textContent = state.lastGetSummary;
+      document.getElementById('last-post-body-box').textContent = state.lastPostPayload;
+      document.getElementById('post-status-box').textContent = state.lastPostSummary;
 
       renderLogs();
     }
@@ -710,7 +743,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'TOWER_SITE_001_AC_DC_GET_Logs.csv';
+      a.download = 'TOWER_SITE_001_AC_DC_POST_Logs.csv';
       a.click();
       URL.revokeObjectURL(url);
       showToast('Downloaded CSV log.');
@@ -725,16 +758,12 @@
       toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
     }
 
-    (function initFromGetQuery() {
-      const queryChanges = parseInputToChanges(window.location.search);
-      if (Object.keys(queryChanges).length > 0) {
-        state.lastGetUrl = window.location.href;
-        applyChangesToState(queryChanges, 'GET Query String');
-      } else {
-        addLog('AC', 'Main AC Supply', 'AC: ON (230.0 V AC)', 'NORMAL', 'Initial State');
-        addLog('DC', 'DC Supply / Bus', 'DC: ON (48.0 V DC)', 'NORMAL', 'Initial State');
-        updateDashboardUI();
-      }
+    (function initDashboard() {
+      const initialStamp = formatDateTime(state.lastUpdate);
+      state.lastPostPayload = JSON.stringify(buildPostPayload({}, initialStamp), null, 2);
+      addLog('AC', 'Main AC Supply', 'AC: ON (230.0 V AC)', 'NORMAL', 'Initial State');
+      addLog('DC', 'DC Supply / Bus', 'DC: ON (48.0 V DC)', 'NORMAL', 'Initial State');
+      updateDashboardUI();
     })();
   </script>
 </body>
