@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOWER SITE 001 | AC &amp; DC Direct URL GET Monitor</title>
+  <title>TOWER SITE 001 | AC &amp; DC HTTP GET Monitor</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -44,22 +44,22 @@
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h1 id="header-site-id" class="text-base sm:text-lg font-extrabold tracking-tight text-white">TOWER SITE 001</h1>
-              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                Direct URL GET &bull; No Cloud
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/30">
+                HTTP GET Method
               </span>
             </div>
-            <p class="text-xs text-slate-400">Local Browser URL Query Updater &bull; Main AC &amp; DC Supply Telemetry</p>
+            <p class="text-xs text-slate-400">Main AC &amp; DC Supply Telemetry via HTTP GET</p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <div id="link-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
-            <span id="link-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="link-text">URL GET: READY</span>
+          <div id="get-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+            <span id="get-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="get-text">HTTP GET: READY</span>
           </div>
 
           <div class="hidden md:flex flex-col text-right px-3 py-1 rounded-xl bg-slate-950 border border-slate-800">
-            <span class="text-[10px] uppercase tracking-wider text-slate-500">Last Updated</span>
+            <span class="text-[10px] uppercase tracking-wider text-slate-500">Last GET Sync</span>
             <span id="last-update-time" class="text-xs font-semibold text-slate-200 mono">--</span>
           </div>
         </div>
@@ -79,7 +79,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="text-xs font-bold uppercase tracking-wider text-red-400">Power Fault Detected</span>
-              <span class="text-[11px] px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 mono">URL GET ALERT</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 mono">ABNORMAL</span>
             </div>
             <p id="alarm-banner-text" class="text-sm font-semibold text-white mt-0.5">
               ALERT: TOWER SITE 001 — Check AC/DC power supply.
@@ -94,7 +94,7 @@
 
       <!-- Mobile Last Update Bar -->
       <div class="md:hidden flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs">
-        <span class="text-slate-400">Last Updated:</span>
+        <span class="text-slate-400">Last GET Sync:</span>
         <span id="last-update-time-mobile" class="font-semibold text-slate-200 mono">--</span>
       </div>
 
@@ -115,7 +115,7 @@
             <div class="flex items-start justify-between gap-2">
               <div>
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">1. Main AC Supply</span>
-                <p class="text-[11px] text-slate-500 mt-0.5">AC Mains Line &bull; Query Key <code class="text-slate-300 mono">ac</code> &amp; <code class="text-slate-300 mono">ac_v</code></p>
+                <p class="text-[11px] text-slate-500 mt-0.5">AC Mains Line &bull; GET Params <code class="text-slate-300 mono">ac</code> &amp; <code class="text-slate-300 mono">ac_v</code></p>
               </div>
               <div id="icon-ac" class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -146,7 +146,7 @@
             <div class="flex items-start justify-between gap-2">
               <div>
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">2. DC Supply / Bus</span>
-                <p class="text-[11px] text-slate-500 mt-0.5">Rectifier / Battery Bus &bull; Query Key <code class="text-slate-300 mono">dc</code> &amp; <code class="text-slate-300 mono">dc_v</code></p>
+                <p class="text-[11px] text-slate-500 mt-0.5">Rectifier / Battery Bus &bull; GET Params <code class="text-slate-300 mono">dc</code> &amp; <code class="text-slate-300 mono">dc_v</code></p>
               </div>
               <div id="icon-dc" class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -174,16 +174,16 @@
         </div>
       </section>
 
-      <!-- Direct URL GET & Text-to-URL Editor -->
+      <!-- HTTP GET Request Sender & Text Parser -->
       <section class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
         <div class="px-5 py-3.5 bg-slate-950/60 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
             <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-sky-500/15 text-sky-400 border border-sky-500/30">
-              Direct URL Editor
+              HTTP GET Client
             </span>
-            <h3 class="text-sm font-bold text-white">Update AC &amp; DC Values Directly via URL GET</h3>
+            <h3 class="text-sm font-bold text-white">Send AC &amp; DC Values Using HTTP GET</h3>
           </div>
-          <span class="text-xs text-slate-400">Updates browser address bar (<code class="text-sky-400 mono">?ac=...&amp;dc=...</code>) locally</span>
+          <span class="text-xs text-slate-400">Dispatches <code class="text-sky-400 mono">fetch(..., { method: 'GET' })</code></span>
         </div>
 
         <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -192,13 +192,13 @@
               <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">Main AC Supply</span>
                 <div class="flex gap-2">
-                  <button onclick="updateViaUrl({ ac: 'ON', acVoltage: 230 })"
+                  <button onclick="sendGetUpdate({ ac: 'ON', acVoltage: 230 })"
                     class="flex-1 py-2 px-3 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-xs font-bold transition cursor-pointer">
-                    AC: ON (230V)
+                    GET AC: ON (230V)
                   </button>
-                  <button onclick="updateViaUrl({ ac: 'OFF', acVoltage: 0 })"
+                  <button onclick="sendGetUpdate({ ac: 'OFF', acVoltage: 0 })"
                     class="flex-1 py-2 px-3 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 text-xs font-bold transition cursor-pointer">
-                    AC: OFF (0V)
+                    GET AC: OFF (0V)
                   </button>
                 </div>
               </div>
@@ -206,38 +206,45 @@
               <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">DC Supply / Bus</span>
                 <div class="flex gap-2">
-                  <button onclick="updateViaUrl({ dc: 'ON', dcVoltage: 48 })"
+                  <button onclick="sendGetUpdate({ dc: 'ON', dcVoltage: 48 })"
                     class="flex-1 py-2 px-3 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-xs font-bold transition cursor-pointer">
-                    DC: ON (48V)
+                    GET DC: ON (48V)
                   </button>
-                  <button onclick="updateViaUrl({ dc: 'OFF', dcVoltage: 0 })"
+                  <button onclick="sendGetUpdate({ dc: 'OFF', dcVoltage: 0 })"
                     class="flex-1 py-2 px-3 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 text-xs font-bold transition cursor-pointer">
-                    DC: OFF (0V)
+                    GET DC: OFF (0V)
                   </button>
                 </div>
               </div>
             </div>
 
             <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5">
-              <label for="text-get-input" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Text or Query String to URL GET
+              <label for="get-endpoint-input" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                Target GET Endpoint (Optional — defaults to current page URL)
+              </label>
+              <input id="get-endpoint-input" type="text"
+                placeholder="Leave blank to use current page, or enter e.g. https://your-api.example.com/telemetry"
+                class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white mono focus:outline-none focus:border-sky-500" />
+
+              <label for="text-get-input" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 pt-1">
+                Text or GET Query String
               </label>
               <div class="flex flex-col sm:flex-row gap-2">
                 <input id="text-get-input" type="text"
                   placeholder="Example: ac=OFF&ac_v=0&dc=ON&dc_v=48.2  OR  AC: OFF 0V, DC: ON 48.2V"
                   class="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white mono focus:outline-none focus:border-sky-500" />
-                <button onclick="applyTextToUrl()"
+                <button onclick="submitTextAsGet()"
                   class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition shrink-0 cursor-pointer">
-                  Update URL
+                  Send GET
                 </button>
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <p class="text-[11px] text-slate-500">
-                  Keys: <code class="text-slate-300 mono">ac</code>, <code class="text-slate-300 mono">ac_v</code>, <code class="text-slate-300 mono">dc</code>, <code class="text-slate-300 mono">dc_v</code>, <code class="text-slate-300 mono">site_id</code>
+                  Params: <code class="text-slate-300 mono">site_id</code>, <code class="text-slate-300 mono">ac</code>, <code class="text-slate-300 mono">ac_v</code>, <code class="text-slate-300 mono">dc</code>, <code class="text-slate-300 mono">dc_v</code>
                 </p>
-                <button onclick="setUnknownState()"
+                <button onclick="sendGetUpdate({ ac: 'UNKNOWN', dc: 'UNKNOWN' }, 'GET Offline State')"
                   class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-300 transition cursor-pointer">
-                  Set Unknown (Grey)
+                  GET Unknown (Grey)
                 </button>
               </div>
             </div>
@@ -246,20 +253,18 @@
           <div class="lg:col-span-5 flex flex-col justify-between bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Active Browser URL (GET)</span>
-                <button onclick="copyShareUrl()" class="text-[11px] text-sky-400 hover:text-sky-300 font-semibold cursor-pointer">
-                  Copy URL
-                </button>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Last HTTP GET Request URL</span>
+                <span class="text-[10px] text-slate-500 mono">GET</span>
               </div>
-              <pre id="active-url-box" class="text-[11px] leading-relaxed text-emerald-300 bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 break-all whitespace-pre-wrap mono"></pre>
+              <pre id="last-get-url-box" class="text-[11px] leading-relaxed text-emerald-300 bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 break-all whitespace-pre-wrap mono">--</pre>
             </div>
 
             <div>
               <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Parsed GET Parameters</span>
-                <span class="text-[10px] text-slate-500 mono">URLSearchParams</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">GET Payload / Response Status</span>
+                <span class="text-[10px] text-slate-500 mono">JSON</span>
               </div>
-              <pre id="parsed-params-box" class="text-[11px] leading-relaxed text-slate-200 bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 overflow-x-auto mono"></pre>
+              <pre id="get-status-box" class="text-[11px] leading-relaxed text-slate-200 bg-slate-900/90 p-2.5 rounded-lg border border-slate-800 overflow-x-auto mono"></pre>
             </div>
           </div>
         </div>
@@ -269,8 +274,8 @@
       <section class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="text-sm font-bold text-white">Session AC &amp; DC Event Log</h3>
-            <p class="text-xs text-slate-400">Local Browser History &bull; Direct URL GET Changes &amp; Alerts</p>
+            <h3 class="text-sm font-bold text-white">AC &amp; DC GET Event Log</h3>
+            <p class="text-xs text-slate-400">Recorded HTTP GET Updates &amp; Power State Changes</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
@@ -302,7 +307,7 @@
                 <th class="py-3 px-4">Channel</th>
                 <th class="py-3 px-4">Recorded Status</th>
                 <th class="py-3 px-4">Condition</th>
-                <th class="py-3 px-4">Source</th>
+                <th class="py-3 px-4">Method</th>
                 <th class="py-3 px-4 text-right">Action</th>
               </tr>
             </thead>
@@ -316,8 +321,8 @@
 
     <footer class="border-t border-slate-800/80 bg-slate-950 py-4 px-4 sm:px-6 lg:px-8 text-xs text-slate-500">
       <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-        <span>TOWER SITE 001 &bull; Direct URL GET AC &amp; DC Monitoring Dashboard</span>
-        <span class="mono">Client-Side URLSearchParams &bull; Zero Cloud Dependency</span>
+        <span>TOWER SITE 001 &bull; AC &amp; DC HTTP GET Monitoring Dashboard</span>
+        <span class="mono">HTTP GET (fetch / URLSearchParams)</span>
       </div>
     </footer>
   </div>
@@ -334,6 +339,8 @@
     const state = {
       siteId: DEFAULT_SITE_ID,
       lastUpdate: new Date(),
+      lastGetUrl: '--',
+      lastGetSummary: 'Ready for HTTP GET requests.',
       ac: { value: 'ON', voltage: 230, changedAt: new Date() },
       dc: { value: 'ON', voltage: 48, changedAt: new Date() },
       logs: []
@@ -420,17 +427,26 @@
       return changes;
     }
 
-    function syncBrowserUrl() {
-      const url = new URL(window.location.href);
-      url.searchParams.set('site_id', state.siteId);
-      url.searchParams.set('ac', state.ac.value);
-      url.searchParams.set('ac_v', String(state.ac.voltage));
-      url.searchParams.set('dc', state.dc.value);
-      url.searchParams.set('dc_v', String(state.dc.voltage));
-      window.history.replaceState({}, '', url.toString());
+    function buildGetRequestUrl(changes) {
+      const customEndpoint = document.getElementById('get-endpoint-input').value.trim();
+      const baseUrl = customEndpoint || `${window.location.origin}${window.location.pathname}`;
+      const url = new URL(baseUrl, window.location.origin);
+
+      const nextSite = changes.siteId !== undefined ? sanitizeSiteId(changes.siteId) : state.siteId;
+      const nextAc = changes.ac ?? state.ac.value;
+      const nextAcV = changes.acVoltage !== undefined ? changes.acVoltage : state.ac.voltage;
+      const nextDc = changes.dc ?? state.dc.value;
+      const nextDcV = changes.dcVoltage !== undefined ? changes.dcVoltage : state.dc.voltage;
+
+      url.searchParams.set('site_id', nextSite);
+      url.searchParams.set('ac', nextAc);
+      url.searchParams.set('ac_v', String(nextAcV));
+      url.searchParams.set('dc', nextDc);
+      url.searchParams.set('dc_v', String(nextDcV));
+      return url.toString();
     }
 
-    function updateViaUrl(changes, sourceLabel = 'Direct URL GET') {
+    function applyChangesToState(changes, methodLabel = 'HTTP GET') {
       const now = new Date();
       state.lastUpdate = now;
 
@@ -450,7 +466,7 @@
         if (stateChanged) state.ac.changedAt = now;
 
         const cond = nextAc === 'ON' ? 'NORMAL' : nextAc === 'OFF' ? 'ABNORMAL' : 'UNKNOWN';
-        addLog('AC', 'Main AC Supply', `AC: ${nextAc} (${formatVoltage(nextAcV, 'V AC')})`, cond, sourceLabel);
+        addLog('AC', 'Main AC Supply', `AC: ${nextAc} (${formatVoltage(nextAcV, 'V AC')})`, cond, methodLabel);
       }
 
       if (changes.dc !== undefined || changes.dcVoltage !== undefined) {
@@ -465,41 +481,45 @@
         if (stateChanged) state.dc.changedAt = now;
 
         const cond = nextDc === 'ON' ? 'NORMAL' : nextDc === 'OFF' ? 'ABNORMAL' : 'UNKNOWN';
-        addLog('DC', 'DC Supply / Bus', `DC: ${nextDc} (${formatVoltage(nextDcV, 'V DC')})`, cond, sourceLabel);
+        addLog('DC', 'DC Supply / Bus', `DC: ${nextDc} (${formatVoltage(nextDcV, 'V DC')})`, cond, methodLabel);
       }
 
-      syncBrowserUrl();
       updateDashboardUI();
-      showToast(`Updated via ${sourceLabel}`);
     }
 
-    function applyTextToUrl() {
-      const inputEl = document.getElementById('text-get-input');
-      const rawText = inputEl.value;
+    async function sendGetUpdate(changes, methodLabel = 'HTTP GET') {
+      const requestUrl = buildGetRequestUrl(changes);
+      state.lastGetUrl = requestUrl;
+
+      try {
+        const response = await fetch(requestUrl, { method: 'GET' });
+        state.lastGetSummary = JSON.stringify({
+          method: 'GET',
+          status: response.status,
+          ok: response.ok,
+          applied: changes
+        }, null, 2);
+      } catch (err) {
+        state.lastGetSummary = JSON.stringify({
+          method: 'GET',
+          mode: 'local/offline-or-cors',
+          note: err && err.message ? err.message : 'Request dispatched',
+          applied: changes
+        }, null, 2);
+      }
+
+      applyChangesToState(changes, methodLabel);
+      showToast('Sent HTTP GET update');
+    }
+
+    function submitTextAsGet() {
+      const rawText = document.getElementById('text-get-input').value;
       const changes = parseInputToChanges(rawText);
       if (Object.keys(changes).length === 0) {
-        showToast('No valid AC/DC parameters found in text.');
+        showToast('No valid AC/DC parameters found.');
         return;
       }
-      updateViaUrl(changes, 'Text-to-URL GET');
-    }
-
-    function setUnknownState() {
-      updateViaUrl({
-        ac: 'UNKNOWN',
-        dc: 'UNKNOWN'
-      }, 'URL GET Offline/Unknown');
-    }
-
-    function copyShareUrl() {
-      const currentUrl = window.location.href;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(currentUrl)
-          .then(() => showToast('Copied current GET URL to clipboard.'))
-          .catch(() => showToast('Could not copy automatically; copy from address bar.'));
-      } else {
-        showToast('Copy URL directly from the browser address bar.');
-      }
+      sendGetUpdate(changes, 'GET (Text Input)');
     }
 
     function updateDashboardUI() {
@@ -550,15 +570,8 @@
         banner.classList.add('hidden');
       }
 
-      document.getElementById('active-url-box').textContent = window.location.href;
-      document.getElementById('parsed-params-box').textContent = JSON.stringify({
-        site_id: state.siteId,
-        ac: state.ac.value,
-        ac_v: state.ac.voltage,
-        dc: state.dc.value,
-        dc_v: state.dc.voltage,
-        updated_at: formattedNow
-      }, null, 2);
+      document.getElementById('last-get-url-box').textContent = state.lastGetUrl;
+      document.getElementById('get-status-box').textContent = state.lastGetSummary;
 
       renderLogs();
     }
@@ -595,7 +608,7 @@
       }
     }
 
-    function addLog(category, parameter, statusText, condition, source) {
+    function addLog(category, parameter, statusText, condition, method) {
       state.logs.unshift({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         timestamp: formatDateTime(new Date()),
@@ -604,7 +617,7 @@
         parameter,
         statusText,
         condition,
-        source,
+        method,
         acked: condition !== 'ABNORMAL'
       });
     }
@@ -657,7 +670,7 @@
             <td class="py-3 px-4 text-slate-300">${escapeHtml(row.parameter)}</td>
             <td class="py-3 px-4 mono font-semibold ${statusColor}">${escapeHtml(row.statusText)}</td>
             <td class="py-3 px-4 whitespace-nowrap">${badgeHtml}</td>
-            <td class="py-3 px-4 text-slate-400 whitespace-nowrap">${escapeHtml(row.source)}</td>
+            <td class="py-3 px-4 text-slate-400 whitespace-nowrap">${escapeHtml(row.method)}</td>
             <td class="py-3 px-4 text-right whitespace-nowrap">${actionHtml}</td>
           </tr>
         `;
@@ -681,7 +694,7 @@
     }
 
     function exportCSV() {
-      const headers = ['Date_Time', 'Site_ID', 'Channel', 'Recorded_Status', 'Condition', 'Source'];
+      const headers = ['Date_Time', 'Site_ID', 'Channel', 'Recorded_Status', 'Condition', 'Method'];
       const lines = [headers.join(',')];
       state.logs.forEach(r => {
         lines.push([
@@ -690,14 +703,14 @@
           `"${String(r.parameter).replace(/"/g, '""')}"`,
           `"${String(r.statusText).replace(/"/g, '""')}"`,
           `"${String(r.condition).replace(/"/g, '""')}"`,
-          `"${String(r.source).replace(/"/g, '""')}"`
+          `"${String(r.method).replace(/"/g, '""')}"`
         ].join(','));
       });
       const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'TOWER_SITE_001_AC_DC_URL_Logs.csv';
+      a.download = 'TOWER_SITE_001_AC_DC_GET_Logs.csv';
       a.click();
       URL.revokeObjectURL(url);
       showToast('Downloaded CSV log.');
@@ -712,24 +725,17 @@
       toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
     }
 
-    (function initFromUrl() {
-      const initialChanges = parseInputToChanges(window.location.search);
-      if (Object.keys(initialChanges).length > 0) {
-        updateViaUrl(initialChanges, 'Initial URL GET');
+    (function initFromGetQuery() {
+      const queryChanges = parseInputToChanges(window.location.search);
+      if (Object.keys(queryChanges).length > 0) {
+        state.lastGetUrl = window.location.href;
+        applyChangesToState(queryChanges, 'GET Query String');
       } else {
-        addLog('AC', 'Main AC Supply', 'AC: ON (230.0 V AC)', 'NORMAL', 'Default State');
-        addLog('DC', 'DC Supply / Bus', 'DC: ON (48.0 V DC)', 'NORMAL', 'Default State');
-        syncBrowserUrl();
+        addLog('AC', 'Main AC Supply', 'AC: ON (230.0 V AC)', 'NORMAL', 'Initial State');
+        addLog('DC', 'DC Supply / Bus', 'DC: ON (48.0 V DC)', 'NORMAL', 'Initial State');
         updateDashboardUI();
       }
     })();
-
-    window.addEventListener('popstate', () => {
-      const popChanges = parseInputToChanges(window.location.search);
-      if (Object.keys(popChanges).length > 0) {
-        updateViaUrl(popChanges, 'Browser History GET');
-      }
-    });
   </script>
 </body>
 </html>
