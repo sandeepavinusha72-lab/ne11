@@ -1291,7 +1291,9 @@
 
       try {
         const res = await fetch(`${CLOUDFLARE_API_URL}?_=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) {
+          throw new Error(`HTTP_${res.status}`);
+        }
 
         const data = await res.json();
         state.backendMode = 'LIVE';
@@ -1356,9 +1358,11 @@
         if (showNotify) showToast('Synced latest records from Cloudflare KV');
       } catch (err) {
         if (state.backendMode !== 'ERROR') state.backendMode = 'SANDBOX';
-        state.logs = [...state.localLogs];
+        if (!Array.isArray(state.logs) || state.logs.length === 0) {
+          state.logs = [...state.localLogs];
+        }
         updateDashboardUI();
-        if (showNotify) showToast('Unable to reach Cloudflare Worker URL');
+        if (showNotify) showToast('Cloudflare returned 500 — check TOWER_DB KV binding or test via buttons');
       }
     }
 
